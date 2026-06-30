@@ -1,0 +1,1049 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carben Financial - Cambio de Divisas & Operaciones Financieras</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fbfaf7',
+                            100: '#f4ebd8',
+                            200: '#e6d2ab',
+                            500: '#c5a86a', // Champagne Gold
+                            600: '#b09153',
+                            700: '#91743f',
+                            900: '#544122',
+                        },
+                        navy: {
+                            950: '#070a13', // Deep Sapphire Dark
+                            900: '#0c1122',
+                            800: '#141b34',
+                            700: '#1e284a',
+                            600: '#2b3967'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-serif-brand {
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-gray-200 min-h-screen selection:bg-brand-500 selection:text-navy-950 overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-navy-800 bg-navy-950/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-brand-500/10 rounded-xl border border-brand-500/30">
+                    <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10" stroke-linecap="round"/>
+                        <path d="M12 6h6M12 12h4M12 18h2" stroke-linecap="round"/>
+                        <path d="M12 2v20" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold tracking-widest text-white font-serif-brand leading-none">CARBEN</span>
+                    <span class="text-[10px] text-brand-500 tracking-[0.25em] uppercase font-bold mt-1">Financial</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-gray-300">
+                <a href="#cotizaciones" class="hover:text-brand-500 transition-colors">Pizarra</a>
+                <a href="#calculadora" class="hover:text-brand-500 transition-colors">Calculadora</a>
+                <a href="#nosotros" class="hover:text-brand-500 transition-colors">Servicios</a>
+                <a href="#sucursal" class="hover:text-brand-500 transition-colors">Ubicación</a>
+            </nav>
+
+            <div>
+                <a href="#calculadora" class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-navy-950 bg-gradient-to-r from-brand-500 to-brand-200 hover:from-brand-600 hover:to-brand-500 transition-all rounded-xl shadow-lg shadow-brand-500/10 hover:scale-105 active:scale-95">
+                    Cotizar Operación
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-24 md:py-32 overflow-hidden">
+        <!-- Golden Radial Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/5 blur-[150px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-500/10 text-brand-500 border border-brand-500/20 mb-6 uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                        Cotizaciones en tiempo real
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-tight mb-6 font-serif-brand">
+                        Gestión ágil y <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-brand-200 to-white">seguridad absoluta.</span>
+                    </h1>
+                    <p class="text-base text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        En <span class="text-white font-semibold">Carben Financial</span> simplificamos tus operaciones de cambio de divisa, depósitos y retiros de efectivo mediante transferencias bancarias en el acto.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#calculadora" class="px-8 py-4 bg-brand-500 text-navy-950 font-bold uppercase tracking-wider text-xs rounded-xl text-center shadow-xl shadow-brand-500/10 hover:bg-brand-600 transition-all hover:scale-105">
+                            Abrir Calculadora
+                        </a>
+                        <a href="#sucursal" class="px-8 py-4 bg-navy-900 text-white font-semibold rounded-xl text-center border border-navy-700 hover:bg-navy-800 transition-all text-xs uppercase tracking-wider">
+                            Solicitar Dirección
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Rates Dashboard -->
+                <div class="lg:col-span-5">
+                    <div id="cotizaciones" class="bg-navy-900 border border-navy-800 rounded-3xl p-6 shadow-2xl relative">
+                        <div class="absolute top-0 right-0 -mt-3 -mr-3 bg-brand-500 text-navy-950 text-[10px] font-black px-3 py-1 rounded-lg uppercase tracking-wider shadow">
+                            Actualizado
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white font-serif-brand">Pizarra del Día</h3>
+                                <p class="text-[11px] text-gray-450 mt-0.5">Precios preferenciales garantizados</p>
+                            </div>
+                            <span id="last-update-time" class="text-[11px] text-brand-500 font-bold bg-brand-500/10 px-2.5 py-1 rounded-md">Cargando...</span>
+                        </div>
+
+                        <!-- Rates Container -->
+                        <div class="space-y-4">
+                            <!-- USD Rate Card -->
+                            <div class="p-4 bg-navy-950/70 rounded-2xl border border-navy-800 hover:border-brand-500/20 transition-all">
+                                <div class="flex justify-between items-center mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-2xl">🇺🇸</span>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm">Dólar Estadounidense</h4>
+                                            <span class="text-[10px] text-gray-500 uppercase tracking-widest">USD / ARS</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] bg-brand-500/10 text-brand-500 px-2 py-0.5 rounded font-bold uppercase">Cambio Directo</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800/80 text-center">
+                                        <span class="text-[9px] uppercase text-gray-400 font-bold mb-1">Nosotros Compramos</span>
+                                        <span id="rate-usd-buy" class="text-xl font-extrabold text-white">---</span>
+                                    </div>
+                                    <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800/80 text-center">
+                                        <span class="text-[9px] uppercase text-gray-400 font-bold mb-1">Nosotros Vendemos</span>
+                                        <span id="rate-usd-sell" class="text-xl font-extrabold text-brand-500">---</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BRL Rate Card -->
+                            <div class="p-4 bg-navy-950/70 rounded-2xl border border-navy-800 hover:border-brand-500/20 transition-all">
+                                <div class="flex justify-between items-center mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-2xl">🇧🇷</span>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm">Real Brasileño</h4>
+                                            <span class="text-[10px] text-gray-500 uppercase tracking-widest">BRL / ARS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800/80 text-center">
+                                        <span class="text-[9px] uppercase text-gray-400 font-bold mb-1">Nosotros Compramos</span>
+                                        <span id="rate-brl-buy" class="text-xl font-extrabold text-white">---</span>
+                                    </div>
+                                    <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800/80 text-center">
+                                        <span class="text-[9px] uppercase text-gray-400 font-bold mb-1">Nosotros Vendemos</span>
+                                        <span id="rate-brl-sell" class="text-xl font-extrabold text-brand-500">---</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Manual Control Toggle for Admin -->
+                        <div class="mt-4 pt-4 border-t border-navy-800 flex items-center justify-between">
+                            <span class="text-[11px] text-gray-500">Modo simulación</span>
+                            <button onclick="toggleAdminPanel()" class="text-xs text-brand-500 hover:underline flex items-center gap-1 font-bold">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                </svg>
+                                Ajustar Parámetros
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Administrative/Override Drawer (Discreet) -->
+    <div id="admin-panel" class="hidden fixed bottom-6 right-6 z-50 w-80 bg-navy-900 border-2 border-brand-500 rounded-3xl p-5 shadow-2xl">
+        <div class="flex justify-between items-center mb-3">
+            <h4 class="text-xs font-bold text-brand-500 uppercase tracking-widest font-serif-brand">Consola Interna</h4>
+            <button onclick="toggleAdminPanel()" class="text-gray-400 hover:text-white text-xs font-bold">✕</button>
+        </div>
+        
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-300">Conexión Automática BNA:</span>
+                <button id="api-status-btn" onclick="toggleApiFetch()" class="px-2 py-1 text-[10px] font-bold rounded uppercase bg-emerald-500/20 text-emerald-400">Activa</button>
+            </div>
+            
+            <div id="manual-rates-inputs" class="space-y-3 hidden opacity-80">
+                <div>
+                    <label class="block text-[9px] uppercase text-gray-400 font-bold mb-1">Dólar BNA Base (Compra/Venta)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="input-usd-buy-raw" value="940" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
+                        <input type="number" id="input-usd-sell-raw" value="980" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase text-gray-400 font-bold mb-1">Real BNA Base (Compra/Venta)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="input-brl-buy-raw" value="165" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
+                        <input type="number" id="input-brl-sell-raw" value="180" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 border-t border-navy-800">
+                <span class="block text-[9px] uppercase text-gray-400 font-bold mb-2">Comisiones Configuradas</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <span class="text-[8px] text-gray-500 block mb-0.5">Efec ➔ Trf</span>
+                        <input type="number" id="input-comm-cash-transfer" value="1" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
+                    </div>
+                    <div>
+                        <span class="text-[8px] text-gray-500 block mb-0.5">Trf ➔ Efec</span>
+                        <input type="number" id="input-comm-transfer-cash" value="3" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
+                    </div>
+                    <div>
+                        <span class="text-[8px] text-gray-500 block mb-0.5">Cambio (%)</span>
+                        <input type="number" id="input-comm-exchange" value="1" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Calculator Section -->
+    <section id="calculadora" class="py-20 bg-navy-900 border-y border-navy-800/80 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-brand-500 font-bold text-xs uppercase tracking-[0.2em]">SISTEMA MULTI-OPERACIÓN</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 font-serif-brand">Calculadora de Tarifas y Comisiones</h2>
+                <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm font-semibold">Simula montos de entrega o recepción en base a tu necesidad exacta.</p>
+            </div>
+
+            <!-- Interactive Terminal Card -->
+            <div class="bg-navy-950 border border-navy-800 rounded-[32px] p-6 sm:p-10 shadow-2xl">
+                
+                <!-- Selector Tab Button Grid (Modalidad de Negocio) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 bg-navy-900 p-2 rounded-2xl mb-6">
+                    <button onclick="setOperationMode('exchange')" id="tab-exchange" class="py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all bg-brand-500 text-navy-950 shadow-md">
+                        Cambio de Divisas
+                    </button>
+                    <button onclick="setOperationMode('cash-to-transfer')" id="tab-cash-to-transfer" class="py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all text-gray-400 hover:text-white">
+                        Efectivo ➔ Transferencia
+                    </button>
+                    <button onclick="setOperationMode('transfer-to-cash')" id="tab-transfer-to-cash" class="py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all text-gray-400 hover:text-white">
+                        Transferencia ➔ Efectivo
+                    </button>
+                </div>
+
+                <!-- Direction Selector Tab Button (Quiero entregar vs Quiero recibir) -->
+                <div class="mb-8">
+                    <label class="block text-xs uppercase font-bold tracking-widest text-gray-400 mb-3 text-center">Dirección de Cálculo</label>
+                    <div class="max-w-md mx-auto grid grid-cols-2 gap-2 bg-navy-900/60 p-1.5 rounded-xl border border-navy-800">
+                        <button onclick="setDirectionMode('pay')" id="direction-pay" class="py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-gray-400 hover:text-white">
+                            Quiero entregar / pagar
+                        </button>
+                        <button onclick="setDirectionMode('receive')" id="direction-receive" class="py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-gray-400 hover:text-white">
+                            Quiero recibir neto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Left Column: Inputs (Col-span 7) -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                        
+                        <!-- Top Input Input amount -->
+                        <div>
+                            <!-- Dynamic label according to direction mode -->
+                            <label id="input-amount-label" class="block text-xs uppercase font-bold tracking-wider text-brand-500 mb-2">Monto:</label>
+                            <div class="relative rounded-2xl overflow-hidden border-2 border-navy-800 focus-within:border-brand-500 transition-all bg-navy-900/50 p-1">
+                                <input type="number" id="calc-amount" value="100" min="1" class="w-full bg-transparent px-4 py-3.5 text-2xl sm:text-3xl font-bold text-white focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" oninput="calculate()">
+                                
+                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-4 flex items-center border border-navy-800">
+                                    <select id="calc-currency-primary" class="bg-transparent font-bold text-sm text-white focus:outline-none cursor-pointer" onchange="onPrimaryCurrencyChange()">
+                                        <!-- Will populate dynamically based on direction logic for smooth UX -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Currency Selector (Only visible in Exchange mode) -->
+                        <div id="currency-secondary-container">
+                            <label id="secondary-currency-label" class="block text-xs uppercase font-bold tracking-wider text-brand-500 mb-2">Segunda Moneda:</label>
+                            <div class="relative rounded-2xl overflow-hidden border-2 border-navy-800 focus-within:border-brand-500 transition-all bg-navy-900/50 p-1">
+                                <div class="w-full px-4 py-4 text-sm font-semibold text-gray-400 select-none" id="secondary-currency-field-text">Liquidación en:</div>
+                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-4 flex items-center border border-navy-800">
+                                    <select id="calc-currency-secondary" class="bg-transparent font-bold text-sm text-white focus:outline-none cursor-pointer" onchange="calculate()">
+                                        <!-- Will populate dynamically -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Service Info Box -->
+                        <div class="p-4 rounded-2xl bg-navy-900/80 border border-navy-800 text-xs text-gray-400 leading-relaxed">
+                            <span class="text-brand-500 font-bold block uppercase mb-1 tracking-wider text-[9px]">Detalle de Operación:</span>
+                            <span id="service-notice">El cambio directo de divisas aplica un 1.0% de comisión por procesamiento administrativo del total cotizado.</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Simulated Receipt / Summary (Col-span 5) -->
+                    <div class="lg:col-span-5 bg-navy-900 rounded-3xl p-6 border border-navy-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 border-b border-navy-800 mb-4">
+                                <span class="text-xs uppercase text-brand-500 tracking-widest font-bold">Liquidación Estimada</span>
+                                <span id="direction-badge" class="text-[9px] px-2 py-0.5 bg-navy-850 border border-navy-750 text-gray-400 uppercase font-semibold rounded">Cálculo</span>
+                            </div>
+                            
+                            <div class="space-y-4 text-xs">
+                                <div class="flex justify-between">
+                                    <span id="receipt-input-label" class="text-gray-400">---</span>
+                                    <span id="receipt-input-monto" class="font-bold text-white">---</span>
+                                </div>
+                                
+                                <div id="receipt-row-rate" class="flex justify-between">
+                                    <span class="text-gray-400">Cotización Aplicada:</span>
+                                    <div class="text-right">
+                                        <span id="receipt-applied-rate" class="font-semibold text-white block">---</span>
+                                        <span id="receipt-applied-rate-type" class="text-[10px] text-gray-500 block">Tipo de cambio Carben</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-navy-950/40 p-2.5 rounded-lg border border-navy-850">
+                                    <span class="text-[11px] text-gray-400 font-medium" id="receipt-comm-label">Comisión:</span>
+                                    <span id="receipt-comm-value" class="font-semibold text-red-400 text-xs">---</span>
+                                </div>
+
+                                <div class="border-t border-navy-800 my-4 pt-4 flex justify-between items-baseline">
+                                    <div>
+                                        <span id="receipt-final-title" class="text-white font-bold text-sm uppercase block tracking-wider">Monto Final:</span>
+                                        <span id="receipt-final-sub-label" class="text-[9px] text-gray-500">Monto final garantizado</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span id="receipt-final-amount" class="text-2xl sm:text-3xl font-black text-brand-500 font-serif-brand">---</span>
+                                        <p id="receipt-final-subtext" class="text-[9px] text-brand-500 uppercase tracking-widest mt-1">Sujeto a confirmación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Form Submission via WhatsApp -->
+                        <div class="mt-8">
+                            <button onclick="sendWhatsAppMessage()" class="w-full py-4 bg-gradient-to-r from-brand-500 to-brand-200 hover:from-brand-600 hover:to-brand-500 active:scale-[0.98] transition-all text-navy-950 font-bold rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-brand-500/10">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.352 1.489 5.518 0 10.011-4.49 10.014-10.01.002-2.674-1.04-5.188-2.936-7.085C17.18 1.65 14.673.61 12.01.61 6.486.61 1.994 5.1 1.991 10.621c0 2.155.567 4.256 1.644 6.1l-.39 1.427-.421 1.541 1.577-.413 1.472-.386-.011.006zM17.47 14.91c-.3-.149-1.777-.878-2.076-.984-.3-.11-.519-.165-.738.165-.219.33-.85.165-.85.33-.219.33-.438.33-.738.181-.3-.149-1.26-.465-2.403-1.485-.888-.793-1.489-1.773-1.663-2.07-.174-.3-.019-.461.13-.61.135-.133.3-.349.45-.523.15-.174.2-.3.3-.499.1-.199.05-.374-.025-.524-.075-.15-.738-1.776-.11-2.274-.3-.11-.58-.09-.738.11s-.413.438-.413 1.071c0 .633.461 1.246.524 1.332.063.087.908 1.387 2.199 1.944.307.133.547.213.734.272.309.098.59.084.812.051.248-.037.777-.318.887-.626.11-.307.11-.571.077-.626-.033-.055-.123-.087-.423-.236zm0 0"/>
+                                </svg>
+                                <span class="text-xs uppercase tracking-wider">Pactar Operación</span>
+                            </button>
+                            <p class="text-[10px] text-gray-500 text-center mt-3">Te derivará a un chat de WhatsApp con un operador oficial.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="nosotros" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-brand-500 font-bold text-xs uppercase tracking-[0.2em]">PORTFOLIO DE SERVICIOS</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 font-serif-brand">¿Qué resolvemos por ti?</h2>
+            <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">Ofrecemos soluciones directas para personas y comercios que requieran un flujo eficiente y seguro de capitales.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Service 1 -->
+            <div class="bg-navy-900 border border-navy-800 hover:border-brand-500/30 rounded-3xl p-8 hover:bg-navy-900/80 transition-all group relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 mb-6 group-hover:bg-brand-500 group-hover:text-navy-950 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-serif-brand">Cambio de Divisas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Compramos y vendemos dólares (USD) y reales (BRL) contra el peso argentino (ARS). Aplicamos solo el <strong>1% de comisión</strong> sobre el volumen total de divisas.
+                    </p>
+                </div>
+                <a href="#calculadora" onclick="setOperationMode('exchange')" class="text-xs uppercase tracking-wider font-bold text-brand-500 hover:text-brand-600 inline-flex items-center gap-1.5 mt-auto">
+                    Calcular Cotización
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-navy-900 border border-navy-800 hover:border-brand-500/30 rounded-3xl p-8 hover:bg-navy-900/80 transition-all group relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 mb-6 group-hover:bg-brand-500 group-hover:text-navy-950 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-serif-brand">Efectivo a Transferencia</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        ¿Tienes efectivo físico y necesitas depositarlo en tu cuenta bancaria o billetera digital? Entregas el papel moneda en nuestra oficina y te transferimos en el acto con solo un <strong>1% de comisión</strong>.
+                    </p>
+                </div>
+                <a href="#calculadora" onclick="setOperationMode('cash-to-transfer')" class="text-xs uppercase tracking-wider font-bold text-brand-500 hover:text-brand-600 inline-flex items-center gap-1.5 mt-auto">
+                    Calcular Depósito
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-navy-900 border border-navy-800 hover:border-brand-500/30 rounded-3xl p-8 hover:bg-navy-900/80 transition-all group relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 mb-6 group-hover:bg-brand-500 group-hover:text-navy-950 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-serif-brand">Transferencia a Efectivo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        ¿Necesitas billetes físicos de manera urgente? Nos realizas la transferencia de saldo desde tu cuenta bancaria y te entregamos los billetes físicos en mano aplicando una comisión del <strong>3%</strong>.
+                    </p>
+                </div>
+                <a href="#calculadora" onclick="setOperationMode('transfer-to-cash')" class="text-xs uppercase tracking-wider font-bold text-brand-500 hover:text-brand-600 inline-flex items-center gap-1.5 mt-auto">
+                    Calcular Retiro
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Branch Address & Security Section -->
+    <section id="sucursal" class="py-20 bg-navy-900/40 border-t border-navy-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-navy-900 to-navy-950 border border-navy-800 rounded-[32px] p-8 md:p-12 overflow-hidden relative shadow-2xl">
+                <!-- Decorative map grid icon -->
+                <div class="absolute right-0 bottom-0 top-0 w-1/3 opacity-5 pointer-events-none hidden lg:block">
+                    <svg class="w-full h-full" fill="currentColor" viewBox="0 0 100 100">
+                        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/>
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#grid)" />
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="text-brand-500 font-bold text-xs uppercase tracking-[0.2em] block mb-3">Atención Segura</span>
+                        <h2 class="text-3xl font-bold text-white font-serif-brand mb-4">Nuestras Oficinas Físicas</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Contamos con oficinas de atención al público ubicadas de manera estratégica en la localidad de <span class="text-white font-semibold">Gobernador Virasoro, Corrientes</span>. 
+                        </p>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex gap-3.5 items-start max-w-xl mb-6 text-xs text-amber-200">
+                            <svg class="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <div>
+                                <span class="font-bold uppercase tracking-wider block text-white text-[10px] mb-0.5">Protocolo de Seguridad</span>
+                                Para resguardar la seguridad de nuestros clientes y colaboradores, la dirección exacta de nuestras oficinas se proporciona exclusivamente a través de mensaje privado al coordinar el turno de atención.
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://wa.me/5493756451262?text=Hola%20Carben%20Financial!%20Quisiera%20solicitar%20la%20dirección%20y%20horarios%20de%20atención%20de%20la%20oficina%20en%20Virasoro." target="_blank" class="px-6 py-3.5 bg-brand-500 hover:bg-brand-600 transition-all text-navy-950 font-bold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2">
+                                Solicitar Dirección por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="border border-navy-800 rounded-3xl p-6 bg-navy-950/80 relative text-center">
+                            <!-- Visual cue representing secured access map -->
+                            <div class="w-16 h-16 bg-brand-500/10 border border-brand-500/20 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-500">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs uppercase text-brand-500 tracking-widest font-bold block mb-2">Ubicación Privada</span>
+                            <p class="text-sm font-semibold text-white">Gobernador Virasoro, Corrientes</p>
+                            <p class="text-xs text-gray-500 mt-2">Acceso restringido únicamente con cita coordinada previamente.</p>
+                            <div class="mt-4 pt-4 border-t border-navy-800/80 grid grid-cols-2 gap-4 text-left text-xs text-gray-400">
+                                <div>
+                                    <span class="block font-bold text-white text-[10px] uppercase">Lunes a Viernes</span>
+                                    <span>09:00 a 18:00 hs</span>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-white text-[10px] uppercase">Estacionamiento</span>
+                                    <span class="text-emerald-500">Disponible y vigilado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-navy-900 py-12 text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <span class="text-lg font-bold tracking-widest text-white font-serif-brand">CARBEN<span class="text-brand-500"> FINANCIAL</span></span>
+                <p class="mt-4 text-gray-400 text-xs leading-relaxed max-w-sm">
+                    Líderes locales en transacciones de divisas y gestión de liquidez. Operando con absoluta confidencialidad en la provincia de Corrientes.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Línea de Contacto</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        WhatsApp: +54 9 375 645-1262
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Lunes a Viernes: 09:00 a 18:00
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Marco Legal e Informativo</h4>
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                    Las tasas que se reflejan en este sitio web corresponden a un modelo de cálculo calculado sobre la base de mercado de Carben Financial. Las transacciones físicas efectivas quedan sujetas a condiciones de caja y validación en mostrador.
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-navy-900 pt-6 text-center text-xs text-gray-500">
+            © 2026 Carben Financial. Todos los derechos reservados. Gobernador Virasoro, Corrientes, Argentina.
+        </div>
+    </footer>
+
+    <!-- Logic Script Section -->
+    <script>
+        // Global variables state
+        let apiConnected = true;
+
+        // Base fetched values from BNA
+        let baseUSD = { buy: 940, sell: 980 }; // Fallbacks
+        let baseBRL = { buy: 165, sell: 180 }; // Fallbacks
+
+        // Commissions set in %
+        let commissions = {
+            cashToTransfer: 1.0,  // 1%
+            transferToCash: 3.0,  // 3%
+            exchangeRate: 1.0     // 1%
+        };
+
+        // User target rates (Spread: Buy = Base - $5, Sell = Base + $5)
+        let ourRates = {
+            usd: { buy: 0, sell: 0 },
+            brl: { buy: 0, sell: 0 }
+        };
+
+        // Current Selected Mode: 'exchange' | 'cash-to-transfer' | 'transfer-to-cash'
+        let currentMode = 'exchange';
+
+        // Calculation direction: 'pay' (Quiero entregar) | 'receive' (Quiero recibir)
+        let directionMode = 'pay'; 
+
+        window.onload = function() {
+            setDirectionMode('pay');
+            fetchRatesFromArgentinaApi();
+        };
+
+        // Fetch official BNA rates from open API
+        async function fetchRatesFromArgentinaApi() {
+            if (!apiConnected) return;
+
+            document.getElementById('last-update-time').innerText = "Conectando...";
+
+            try {
+                // Fetch Dollar Oficial
+                const usdRes = await fetch("https://dolarapi.com/v1/dolares/oficial");
+                if (usdRes.ok) {
+                    const usdData = await usdRes.json();
+                    baseUSD.buy = parseFloat(usdData.compra);
+                    baseUSD.sell = parseFloat(usdData.venta);
+                }
+
+                // Fetch Real Oficial
+                const brlRes = await fetch("https://dolarapi.com/v1/cotizaciones/real");
+                if (brlRes.ok) {
+                    const brlData = await brlRes.json();
+                    baseBRL.buy = parseFloat(brlData.compra);
+                    baseBRL.sell = parseFloat(brlData.venta);
+                }
+
+                updateTimestamp();
+                applyFormulasAndRender();
+
+            } catch (error) {
+                console.error("No se pudo conectar a la API. Utilizando valores base de contingencia.", error);
+                document.getElementById('last-update-time').innerText = "Servidor Local";
+                applyFormulasAndRender();
+            }
+        }
+
+        // Apply corrected formulas:
+        // - Comprar divisa (recibimos moneda extranjera, entregamos pesos): Base - $5
+        // - Vender divisa (recibimos pesos, entregamos moneda extranjera): Base + $5
+        function applyFormulasAndRender() {
+            ourRates.usd.buy = baseUSD.buy - 5;
+            ourRates.usd.sell = baseUSD.sell + 5;
+            ourRates.brl.buy = baseBRL.buy - 5;
+            ourRates.brl.sell = baseBRL.sell + 5;
+
+            // Render on Rates board
+            document.getElementById('rate-usd-buy').innerText = `$${ourRates.usd.buy.toFixed(2)}`;
+            document.getElementById('rate-usd-sell').innerText = `$${ourRates.usd.sell.toFixed(2)}`;
+            document.getElementById('rate-brl-buy').innerText = `$${ourRates.brl.buy.toFixed(2)}`;
+            document.getElementById('rate-brl-sell').innerText = `$${ourRates.brl.sell.toFixed(2)}`;
+
+            // Set current administrative override fields
+            document.getElementById('input-usd-buy-raw').value = baseUSD.buy;
+            document.getElementById('input-usd-sell-raw').value = baseUSD.sell;
+            document.getElementById('input-brl-buy-raw').value = baseBRL.buy;
+            document.getElementById('input-brl-sell-raw').value = baseBRL.sell;
+
+            calculate();
+        }
+
+        function updateTimestamp() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('last-update-time').innerText = `Hoy, ${timeStr} hs`;
+        }
+
+        function toggleApiFetch() {
+            apiConnected = !apiConnected;
+            const btn = document.getElementById('api-status-btn');
+            const inputsDiv = document.getElementById('manual-rates-inputs');
+
+            if (apiConnected) {
+                btn.innerText = "Activa";
+                btn.className = "px-2 py-1 text-[10px] font-bold rounded uppercase bg-emerald-500/20 text-emerald-400";
+                inputsDiv.classList.add('hidden');
+                fetchRatesFromArgentinaApi();
+            } else {
+                btn.innerText = "Manual";
+                btn.className = "px-2 py-1 text-[10px] font-bold rounded uppercase bg-amber-500/20 text-amber-400";
+                inputsDiv.classList.remove('hidden');
+                document.getElementById('last-update-time').innerText = "Manual Activo";
+            }
+        }
+
+        function manualOverrideRates() {
+            baseUSD.buy = parseFloat(document.getElementById('input-usd-buy-raw').value) || 0;
+            baseUSD.sell = parseFloat(document.getElementById('input-usd-sell-raw').value) || 0;
+            baseBRL.buy = parseFloat(document.getElementById('input-brl-buy-raw').value) || 0;
+            baseBRL.sell = parseFloat(document.getElementById('input-brl-sell-raw').value) || 0;
+
+            applyFormulasAndRender();
+        }
+
+        function updateCommissions() {
+            commissions.cashToTransfer = parseFloat(document.getElementById('input-comm-cash-transfer').value) || 0;
+            commissions.transferToCash = parseFloat(document.getElementById('input-comm-transfer-cash').value) || 0;
+            commissions.exchangeRate = parseFloat(document.getElementById('input-comm-exchange').value) || 0;
+
+            calculate();
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Setup drop down options adaptively according to current direction Mode & business Mode
+        function updateCurrencySelects() {
+            const primarySelect = document.getElementById('calc-currency-primary');
+            const secondarySelect = document.getElementById('calc-currency-secondary');
+
+            const valPrimary = primarySelect.value;
+            const valSecondary = secondarySelect.value;
+
+            if (currentMode === 'exchange') {
+                if (directionMode === 'pay') {
+                    // QUIERO ENTREGAR: Primary is the deliver currency, Secondary is receive currency
+                    primarySelect.innerHTML = `
+                        <option value="ARS">ARS ($)</option>
+                        <option value="USD" selected>USD ($)</option>
+                        <option value="BRL">BRL (R$)</option>
+                    `;
+                    secondarySelect.innerHTML = `
+                        <option value="ARS" selected>ARS ($)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="BRL">BRL (R$)</option>
+                    `;
+                } else {
+                    // QUIERO RECIBIR: Primary is the desired receive currency, Secondary is pay currency
+                    primarySelect.innerHTML = `
+                        <option value="USD" selected>USD ($)</option>
+                        <option value="BRL">BRL (R$)</option>
+                        <option value="ARS">ARS ($)</option>
+                    `;
+                    secondarySelect.innerHTML = `
+                        <option value="ARS" selected>ARS ($)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="BRL">BRL (R$)</option>
+                    `;
+                }
+            } else {
+                // Deposit or extract modes operate on same currency
+                primarySelect.innerHTML = `
+                    <option value="ARS" selected>ARS ($)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="BRL">BRL (R$)</option>
+                `;
+                secondarySelect.innerHTML = `
+                    <option value="ARS" selected>ARS ($)</option>
+                `;
+            }
+        }
+
+        // Toggle computation direction mode
+        function setDirectionMode(direction) {
+            directionMode = direction;
+
+            const btnPay = document.getElementById('direction-pay');
+            const btnReceive = document.getElementById('direction-receive');
+            
+            const inputAmountLabel = document.getElementById('input-amount-label');
+            const secondaryCurrencyLabel = document.getElementById('secondary-currency-label');
+            
+            const receiptInputLabel = document.getElementById('receipt-input-label');
+            const receiptFinalTitle = document.getElementById('receipt-final-title');
+            const receiptFinalSubLabel = document.getElementById('receipt-final-sub-label');
+            const directionBadge = document.getElementById('direction-badge');
+
+            // Reset classes
+            btnPay.className = "py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-gray-400 hover:text-white";
+            btnReceive.className = "py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-gray-400 hover:text-white";
+
+            updateCurrencySelects();
+
+            if (direction === 'pay') {
+                btnPay.className = "py-2.5 px-3 text-xs font-bold rounded-lg transition-all bg-navy-850 text-white border border-navy-700/80 shadow";
+                inputAmountLabel.innerText = "Monto que vas a ENTREGAR / PAGAR:";
+                secondaryCurrencyLabel.innerText = "Moneda que deseas RECIBIR:";
+                
+                receiptInputLabel.innerText = "Tú Entregas:";
+                receiptFinalTitle.innerText = "Tú Recibes Neto:";
+                receiptFinalSubLabel.innerText = "Comisión administrativa ya descontada";
+                
+                directionBadge.innerText = "Cálculo Directo";
+                directionBadge.className = "text-[9px] px-2 py-0.5 bg-navy-850 border border-navy-750 text-gray-400 uppercase font-semibold rounded";
+            } else {
+                btnReceive.className = "py-2.5 px-3 text-xs font-bold rounded-lg transition-all bg-brand-500 text-navy-950 shadow font-extrabold";
+                inputAmountLabel.innerText = "Monto neto que deseas RECIBIR libre:";
+                secondaryCurrencyLabel.innerText = "Moneda con la que vas a PAGAR:";
+                
+                receiptInputLabel.innerText = "Monto Neto Deseado:";
+                receiptFinalTitle.innerText = "Debes Entregar / Pagar:";
+                receiptFinalSubLabel.innerText = "Comisión administrativa ya sumada";
+                
+                directionBadge.innerText = "Cálculo Inverso";
+                directionBadge.className = "text-[9px] px-2 py-0.5 bg-brand-500/20 border border-brand-500/30 text-brand-500 uppercase font-black rounded";
+            }
+
+            calculate();
+        }
+
+        // Set layout mode for calculator
+        function setOperationMode(mode) {
+            currentMode = mode;
+
+            // DOM components to control
+            const tabExchange = document.getElementById('tab-exchange');
+            const tabCashToTransfer = document.getElementById('tab-cash-to-transfer');
+            const tabTransferToCash = document.getElementById('tab-transfer-to-cash');
+            const currencySecondaryContainer = document.getElementById('currency-secondary-container');
+            const serviceNotice = document.getElementById('service-notice');
+
+            const tabs = [tabExchange, tabCashToTransfer, tabTransferToCash];
+            tabs.forEach(t => {
+                t.className = "py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all text-gray-400 hover:text-white";
+            });
+
+            // Set active mode style
+            const activeTab = document.getElementById(`tab-${mode}`);
+            activeTab.className = "py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all bg-brand-500 text-navy-950 shadow-md";
+
+            updateCurrencySelects();
+
+            if (mode === 'exchange') {
+                currencySecondaryContainer.classList.remove('hidden');
+                serviceNotice.innerText = `El cambio directo de divisas aplica un ${commissions.exchangeRate}% de comisión por procesamiento administrativo del total cotizado.`;
+            } else if (mode === 'cash-to-transfer') {
+                currencySecondaryContainer.classList.add('hidden');
+                serviceNotice.innerText = `Depositas tus billetes en mano y realizamos la transferencia al instante a tu cuenta designada aplicando una comisión fija del ${commissions.cashToTransfer}%.`;
+            } else {
+                currencySecondaryContainer.classList.add('hidden');
+                serviceNotice.innerText = `Transfieres saldo a nuestra cuenta bancaria y te hacemos entrega de dinero físico (billetes) en nuestras sucursales aplicando el ${commissions.transferToCash}% de comisión por extracción de bóveda.`;
+            }
+
+            calculate();
+        }
+
+        // Ensure secondary currency adaptively changes to avoid identical currencies
+        function onPrimaryCurrencyChange() {
+            const primaryCurrency = document.getElementById('calc-currency-primary').value;
+            const secondaryCurrencySelect = document.getElementById('calc-currency-secondary');
+
+            if (currentMode === 'exchange') {
+                if (primaryCurrency === 'ARS') {
+                    secondaryCurrencySelect.value = 'USD';
+                } else {
+                    secondaryCurrencySelect.value = 'ARS';
+                }
+            }
+            calculate();
+        }
+
+        // Main Calculation Engine
+        function calculate() {
+            const amount = parseFloat(document.getElementById('calc-amount').value) || 0;
+            const currencyPrimary = document.getElementById('calc-currency-primary').value;
+            const currencySecondary = document.getElementById('calc-currency-secondary').value;
+
+            // DOM Summary Components
+            const receiptInputMonto = document.getElementById('receipt-input-monto');
+            const receiptRowRate = document.getElementById('receipt-row-rate');
+            const receiptAppliedRate = document.getElementById('receipt-applied-rate');
+            const receiptAppliedRateType = document.getElementById('receipt-applied-rate-type');
+            const receiptCommLabel = document.getElementById('receipt-comm-label');
+            const receiptCommValue = document.getElementById('receipt-comm-value');
+            const receiptFinalAmount = document.getElementById('receipt-final-amount');
+
+            // Render current primary amount with label
+            receiptInputMonto.innerText = `${amount.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+
+            if (currentMode === 'exchange') {
+                receiptRowRate.classList.remove('hidden');
+                receiptCommLabel.innerText = `Comisión Cambiaria (${commissions.exchangeRate}%):`;
+
+                // Handle same-to-same currency conversion elegantly
+                if (currencyPrimary === currencySecondary) {
+                    receiptAppliedRate.innerText = `1 ${currencyPrimary} = 1 ${currencySecondary}`;
+                    receiptAppliedRateType.innerText = "Tasa Paritaria";
+                    
+                    if (directionMode === 'pay') {
+                        const commAmount = amount * (commissions.exchangeRate / 100);
+                        const finalAmount = amount - commAmount;
+                        receiptCommValue.innerText = `-${commAmount.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                        receiptFinalAmount.innerText = `${finalAmount.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencySecondary}`;
+                    } else {
+                        const totalNeeded = amount / (1 - (commissions.exchangeRate / 100));
+                        const commAmount = totalNeeded - amount;
+                        receiptCommValue.innerText = `+${commAmount.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                        receiptFinalAmount.innerText = `${totalNeeded.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencySecondary}`;
+                    }
+                    return;
+                }
+
+                let rate = 0; 
+
+                if (directionMode === 'pay') {
+                    // "QUIERO ENTREGAR" (Cálculo directo)
+                    let subtotalSecondary = 0;
+
+                    if (currencyPrimary === 'ARS') {
+                        // ARS -> Moneda Extranjera (Nosotros vendemos divisa)
+                        if (currencySecondary === 'USD') {
+                            rate = ourRates.usd.sell;
+                            subtotalSecondary = amount / rate;
+                        } else if (currencySecondary === 'BRL') {
+                            rate = ourRates.brl.sell;
+                            subtotalSecondary = amount / rate;
+                        }
+                        receiptAppliedRate.innerText = `1 ${currencySecondary} = $${rate.toFixed(2)} ARS`;
+                        receiptAppliedRateType.innerText = `Tipo de Cambio (Venta)`;
+                    } else if (currencySecondary === 'ARS') {
+                        // Moneda Extranjera -> ARS (Nosotros compramos divisa)
+                        if (currencyPrimary === 'USD') {
+                            rate = ourRates.usd.buy;
+                            subtotalSecondary = amount * rate;
+                        } else if (currencyPrimary === 'BRL') {
+                            rate = ourRates.brl.buy;
+                            subtotalSecondary = amount * rate;
+                        }
+                        receiptAppliedRate.innerText = `1 ${currencyPrimary} = $${rate.toFixed(2)} ARS`;
+                        receiptAppliedRateType.innerText = `Tipo de Cambio (Compra)`;
+                    } else {
+                        // Arbitraje USD <-> BRL
+                        if (currencyPrimary === 'USD' && currencySecondary === 'BRL') {
+                            const crossRate = ourRates.usd.buy / ourRates.brl.sell;
+                            subtotalSecondary = amount * crossRate;
+                            receiptAppliedRate.innerText = `1 USD = ${crossRate.toFixed(4)} BRL`;
+                        } else if (currencyPrimary === 'BRL' && currencySecondary === 'USD') {
+                            const crossRate = ourRates.brl.buy / ourRates.usd.sell;
+                            subtotalSecondary = amount * crossRate;
+                            receiptAppliedRate.innerText = `1 BRL = ${crossRate.toFixed(4)} USD`;
+                        }
+                        receiptAppliedRateType.innerText = `Arbitraje Cruzado`;
+                    }
+
+                    // Subtract commission
+                    const commValue = subtotalSecondary * (commissions.exchangeRate / 100);
+                    const finalReceived = subtotalSecondary - commValue;
+
+                    receiptCommValue.innerText = `-${commValue.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencySecondary}`;
+                    receiptFinalAmount.innerText = `${finalReceived.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencySecondary}`;
+
+                } else {
+                    // "QUIERO RECIBIR" (Cálculo inverso)
+                    // 1. Calculate required subtotal in desired currency before commission
+                    const subtotalSecondaryRequired = amount / (1 - (commissions.exchangeRate / 100));
+                    const commValue = subtotalSecondaryRequired - amount;
+
+                    let finalToPayPrimary = 0;
+
+                    if (currencyPrimary === 'USD' || currencyPrimary === 'BRL') {
+                        // Client wants to receive USD/BRL net, paying in ARS (We sell foreign currency)
+                        if (currencyPrimary === 'USD') {
+                            rate = ourRates.usd.sell;
+                        } else if (currencyPrimary === 'BRL') {
+                            rate = ourRates.brl.sell;
+                        }
+                        finalToPayPrimary = subtotalSecondaryRequired * rate;
+                        receiptAppliedRate.innerText = `1 ${currencyPrimary} = $${rate.toFixed(2)} ARS`;
+                        receiptAppliedRateType.innerText = `Tipo de Cambio (Venta)`;
+                    } else if (currencyPrimary === 'ARS') {
+                        // Client wants to receive ARS net, paying in USD/BRL (We buy foreign currency)
+                        if (currencySecondary === 'USD') {
+                            rate = ourRates.usd.buy;
+                        } else if (currencySecondary === 'BRL') {
+                            rate = ourRates.brl.buy;
+                        }
+                        finalToPayPrimary = subtotalSecondaryRequired / rate;
+                        receiptAppliedRate.innerText = `1 ${currencySecondary} = $${rate.toFixed(2)} ARS`;
+                        receiptAppliedRateType.innerText = `Tipo de Cambio (Compra)`;
+                    }
+
+                    receiptCommValue.innerText = `+${commValue.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                    receiptFinalAmount.innerText = `${finalToPayPrimary.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencySecondary}`;
+                }
+
+            } else {
+                // MONEY DEPOSIT OR EXTRACTION SERVICES
+                receiptRowRate.classList.add('hidden');
+                
+                let activeCommRate = 0;
+                if (currentMode === 'cash-to-transfer') {
+                    activeCommRate = commissions.cashToTransfer;
+                } else {
+                    activeCommRate = commissions.transferToCash;
+                }
+
+                if (directionMode === 'pay') {
+                    // DIRECT CALCULATION
+                    receiptCommLabel.innerText = `Comisión Servicio (${activeCommRate}%):`;
+                    const commValue = amount * (activeCommRate / 100);
+                    const finalReceived = amount - commValue;
+
+                    receiptCommValue.innerText = `-${commValue.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                    receiptFinalAmount.innerText = `${finalReceived.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                } else {
+                    // INVERSE CALCULATION
+                    receiptCommLabel.innerText = `Comisión Calculada (${activeCommRate}%):`;
+                    const totalToDeliver = amount / (1 - (activeCommRate / 100));
+                    const commValue = totalToDeliver - amount;
+
+                    receiptCommValue.innerText = `+${commValue.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                    receiptFinalAmount.innerText = `${totalToDeliver.toLocaleString('es-AR', {minimumFractionDigits: 2})} ${currencyPrimary}`;
+                }
+            }
+        }
+
+        // Send customized message details via WhatsApp API
+        function sendWhatsAppMessage() {
+            const amount = parseFloat(document.getElementById('calc-amount').value) || 0;
+            const currencyPrimary = document.getElementById('calc-currency-primary').value;
+            const currencySecondary = document.getElementById('calc-currency-secondary').value;
+            const finalCalculatedText = document.getElementById('receipt-final-amount').innerText;
+            const commissionAmount = document.getElementById('receipt-comm-value').innerText;
+
+            let textMessage = "";
+
+            if (currentMode === 'exchange') {
+                const appliedRate = document.getElementById('receipt-applied-rate').innerText;
+                const rateType = document.getElementById('receipt-applied-rate-type').innerText;
+                
+                if (directionMode === 'pay') {
+                    textMessage = `Hola Carben Financial! Me gustaría reservar una operación de CAMBIO DE DIVISAS:\n\n` +
+                                  `• Yo entrego: ${amount} ${currencyPrimary}\n` +
+                                  `• Cotización aplicada: ${appliedRate} (${rateType})\n` +
+                                  `• Comisión administrativa: ${commissionAmount}\n` +
+                                  `• Quiero recibir neto: ${finalCalculatedText}\n\n` +
+                                  `¿Tienen stock en la sucursal de Virasoro para coordinar hoy?`;
+                } else {
+                    textMessage = `Hola Carben Financial! Me gustaría reservar una operación de CAMBIO DE DIVISAS (Monto Neto Fijo):\n\n` +
+                                  `• Yo quiero recibir neto: ${amount} ${currencyPrimary}\n` +
+                                  `• Cotización aplicada: ${appliedRate} (${rateType})\n` +
+                                  `• Comisión administrativa adicionada: ${commissionAmount}\n` +
+                                  `• Debo entregar un total de: ${finalCalculatedText}\n\n` +
+                                  `¿Me confirman disponibilidad y horarios en sucursal?`;
+                }
+            } else if (currentMode === 'cash-to-transfer') {
+                if (directionMode === 'pay') {
+                    textMessage = `Hola Carben Financial! Deseo solicitar un depósito de EFECTIVO por TRANSFERENCIA:\n\n` +
+                                  `• Yo entrego físico: ${amount} ${currencyPrimary}\n` +
+                                  `• Comisión del ${commissions.cashToTransfer}%: ${commissionAmount}\n` +
+                                  `• Quiero recibir en cuenta: ${finalCalculatedText}\n\n` +
+                                  `¿Me indican los pasos para coordinar la entrega?`;
+                } else {
+                    textMessage = `Hola Carben Financial! Deseo solicitar un depósito de EFECTIVO por TRANSFERENCIA (Neto Fijo):\n\n` +
+                                  `• Yo necesito recibir transferido neto: ${amount} ${currencyPrimary}\n` +
+                                  `• Comisión del ${commissions.cashToTransfer}%: ${commissionAmount}\n` +
+                                  `• Debo entregar físico: ${finalCalculatedText}\n\n` +
+                                  `¿Tienen disponibilidad horaria en la oficina de Virasoro?`;
+                }
+            } else if (currentMode === 'transfer-to-cash') {
+                if (directionMode === 'pay') {
+                    textMessage = `Hola Carben Financial! Deseo solicitar un retiro de TRANSFERENCIA por EFECTIVO:\n\n` +
+                                  `• Yo transfiero: ${amount} ${currencyPrimary}\n` +
+                                  `• Comisión de extracción (${commissions.transferToCash}%): ${commissionAmount}\n` +
+                                  `• Quiero retirar físico neto: ${finalCalculatedText}\n\n` +
+                                  `¿Tienen billetes disponibles hoy para retirar en la oficina?`;
+                } else {
+                    textMessage = `Hola Carben Financial! Deseo solicitar un retiro de TRANSFERENCIA por EFECTIVO (Neto Fijo):\n\n` +
+                                  `• Yo necesito retirar físico neto: ${amount} ${currencyPrimary}\n` +
+                                  `• Comisión de extracción (${commissions.transferToCash}%): ${commissionAmount}\n` +
+                                  `• Debo transferir un total de: ${finalCalculatedText}\n\n` +
+                                  `¿Tienen disponibilidad en Virasoro para pactar la entrega?`;
+                }
+            }
+
+            const whatsappNumber = "5493756451262"; 
+            const encodedText = encodeURIComponent(textMessage);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
+```
