@@ -34,13 +34,18 @@
         }
     </script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
         .font-serif-brand {
             font-family: 'Cinzel', serif;
+        }
+        /* Custom select styling override for legacy mobile systems */
+        select option {
+            background-color: #0c1122 !important;
+            color: #ffffff !important;
         }
     </style>
 </head>
@@ -50,7 +55,7 @@
     <header class="border-b border-navy-800 bg-navy-950/90 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <!-- Logotipo elegante: C cruzada por dos barras horizontales -->
+                <!-- Logotipo elegante: C cruzada por dos barras horizontales tipo símbolo de divisa -->
                 <div class="p-2 bg-brand-500/10 rounded-xl border border-brand-500/30">
                     <svg class="w-8 h-8 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17.5 6.5C16.2 4.4 13.8 3 11 3C6 3 2 7 2 12s4 9 9 9c2.8 0 5.2-1.4 6.5-3.5" />
@@ -185,56 +190,6 @@
         </div>
     </section>
 
-    <!-- Administrative/Override Drawer (Discreet) -->
-    <div id="admin-panel" class="hidden fixed bottom-6 right-6 z-50 w-80 bg-navy-900 border-2 border-brand-500 rounded-3xl p-5 shadow-2xl">
-        <div class="flex justify-between items-center mb-3">
-            <h4 class="text-xs font-bold text-brand-500 uppercase tracking-widest font-serif-brand">Consola Interna</h4>
-            <button onclick="toggleAdminPanel()" class="text-gray-400 hover:text-white text-xs font-bold">✕</button>
-        </div>
-        
-        <div class="space-y-4">
-            <div class="flex items-center justify-between">
-                <span class="text-xs text-gray-300">Conexión Automática BNA:</span>
-                <button id="api-status-btn" onclick="toggleApiFetch()" class="px-2 py-1 text-[10px] font-bold rounded uppercase bg-emerald-500/20 text-emerald-400">Activa</button>
-            </div>
-            
-            <div id="manual-rates-inputs" class="space-y-3 hidden opacity-80">
-                <div>
-                    <label class="block text-[9px] uppercase text-gray-400 font-bold mb-1">Dólar BNA Base (Compra/Venta)</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="number" id="input-usd-buy-raw" value="940" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
-                        <input type="number" id="input-usd-sell-raw" value="980" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-[9px] uppercase text-gray-400 font-bold mb-1">Real BNA Base (Compra/Venta)</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="number" id="input-brl-buy-raw" value="165" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
-                        <input type="number" id="input-brl-sell-raw" value="180" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1 text-xs text-white" oninput="manualOverrideRates()">
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-navy-800">
-                <span class="block text-[9px] uppercase text-gray-400 font-bold mb-2">Comisiones Configuradas</span>
-                <div class="grid grid-cols-3 gap-2">
-                    <div>
-                        <span class="text-[8px] text-gray-500 block mb-0.5">Efec ➔ Trf</span>
-                        <input type="number" id="input-comm-cash-transfer" value="3" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
-                    </div>
-                    <div>
-                        <span class="text-[8px] text-gray-500 block mb-0.5">Trf ➔ Efec</span>
-                        <input type="number" id="input-comm-transfer-cash" value="1" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
-                    </div>
-                    <div>
-                        <span class="text-[8px] text-gray-500 block mb-0.5">Cambio (%)</span>
-                        <input type="number" id="input-comm-exchange" value="1" step="0.1" class="w-full bg-navy-950 border border-navy-750 rounded px-2 py-1 text-[11px] font-bold text-brand-500" oninput="updateCommissions()">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Live Calculator Section -->
     <section id="calculadora" class="py-20 bg-navy-900 border-y border-navy-800/80 relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -286,8 +241,9 @@
                                 <!-- Type text to allow smart thousands formatting -->
                                 <input type="text" id="calc-amount" value="100.000" class="w-full bg-transparent px-4 py-3.5 text-2xl sm:text-3xl font-bold text-white focus:outline-none" oninput="handleLiveNumberFormatting(this)">
                                 
-                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-4 flex items-center border border-navy-800">
-                                    <select id="calc-currency-primary" class="bg-transparent font-bold text-sm text-white focus:outline-none cursor-pointer" onchange="onPrimaryCurrencyChange()">
+                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-2 flex items-center border border-navy-800">
+                                    <!-- Resolved Contrast: explicitly set bg-navy-900 and text-white on select & option tags -->
+                                    <select id="calc-currency-primary" class="bg-navy-900 font-bold text-sm text-white focus:outline-none cursor-pointer p-1.5 rounded-lg border-0" onchange="onPrimaryCurrencyChange()">
                                         <!-- Populated dynamically through JS -->
                                     </select>
                                 </div>
@@ -299,8 +255,9 @@
                             <label id="secondary-currency-label" class="block text-xs uppercase font-bold tracking-wider text-brand-500 mb-2">Segunda Moneda:</label>
                             <div class="relative rounded-2xl overflow-hidden border-2 border-navy-800 focus-within:border-brand-500 transition-all bg-navy-900/50 p-1">
                                 <div class="w-full px-4 py-4 text-sm font-semibold text-gray-400 select-none" id="secondary-currency-field-text">Liquidación en:</div>
-                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-4 flex items-center border border-navy-800">
-                                    <select id="calc-currency-secondary" class="bg-transparent font-bold text-sm text-white focus:outline-none cursor-pointer" onchange="calculate()">
+                                <div class="absolute right-2 top-2 bottom-2 bg-navy-900 rounded-xl px-2 flex items-center border border-navy-800">
+                                    <!-- Resolved Contrast: explicitly set bg-navy-900 and text-white on select & option tags -->
+                                    <select id="calc-currency-secondary" class="bg-navy-900 font-bold text-sm text-white focus:outline-none cursor-pointer p-1.5 rounded-lg border-0" onchange="calculate()">
                                         <!-- Populated dynamically through JS -->
                                     </select>
                                 </div>
@@ -310,7 +267,7 @@
                         <!-- Special Service Info Box -->
                         <div class="p-4 rounded-2xl bg-navy-900/80 border border-navy-800 text-xs text-gray-400 leading-relaxed">
                             <span class="text-brand-500 font-bold block uppercase mb-1 tracking-wider text-[9px]">Detalle de Operación:</span>
-                            <span id="service-notice">El cambio directo de divisas aplica un 1.0% de comisión por procesamiento administrativo del total cotizado.</span>
+                            <span id="service-notice">El cambio directo de divisas aplica un 0.5% de comisión por procesamiento administrativo del total cotizado.</span>
                         </div>
 
                     </div>
@@ -391,7 +348,7 @@
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3 font-serif-brand">Cambio de Divisas</h3>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Compramos y vendemos dólares (USD) y reales (BRL) contra el peso argentino (ARS). Aplicamos solo el <strong>1,00% de comisión</strong> sobre el volumen total de divisas.
+                        Compramos y vendemos dólares (USD) y reales (BRL) contra el peso argentino (ARS). Aplicamos solo el <strong>0,5% de comisión</strong> sobre el volumen total de divisas.
                     </p>
                 </div>
                 <a href="#calculadora" onclick="setOperationMode('exchange')" class="text-xs uppercase tracking-wider font-bold text-brand-500 hover:text-brand-600 inline-flex items-center gap-1.5 mt-auto">
@@ -548,9 +505,9 @@
 
         // Commissions set in %
         let commissions = {
-            cashToTransfer: 3.0,  // 3% (Updated according to request)
-            transferToCash: 1.0,  // 1% (Updated according to request)
-            exchangeRate: 1.0     // 1%
+            cashToTransfer: 3.0,  // 3% (Efectivo por Transferencia)
+            transferToCash: 1.0,  // 1% (Transferencia por Efectivo)
+            exchangeRate: 0.5     // 0.5% (Cambio de divisas - Actualizado)
         };
 
         // User target rates (Spread: Buy = Base - $5, Sell = Base + $5)
@@ -728,43 +685,46 @@
             calculate();
         }
 
-        // Setup drop down options adaptively according to current direction Mode & business Mode
+        // Setup dropdown options with absolute styling rules to prevent white-on-white contrast bug
         function updateCurrencySelects() {
             const primarySelect = document.getElementById('calc-currency-primary');
             const secondarySelect = document.getElementById('calc-currency-secondary');
 
             if (currentMode === 'exchange') {
                 if (directionMode === 'pay') {
+                    // QUIERO ENTREGAR
                     primarySelect.innerHTML = `
-                        <option value="ARS">ARS ($)</option>
-                        <option value="USD" selected>USD ($)</option>
-                        <option value="BRL">BRL (R$)</option>
+                        <option value="ARS" class="bg-navy-900 text-white font-semibold">ARS ($)</option>
+                        <option value="USD" class="bg-navy-900 text-white font-semibold" selected>USD ($)</option>
+                        <option value="BRL" class="bg-navy-900 text-white font-semibold">BRL (R$)</option>
                     `;
                     secondarySelect.innerHTML = `
-                        <option value="ARS" selected>ARS ($)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="BRL">BRL (R$)</option>
+                        <option value="ARS" class="bg-navy-900 text-white font-semibold" selected>ARS ($)</option>
+                        <option value="USD" class="bg-navy-900 text-white font-semibold">USD ($)</option>
+                        <option value="BRL" class="bg-navy-900 text-white font-semibold">BRL (R$)</option>
                     `;
                 } else {
+                    // QUIERO RECIBIR
                     primarySelect.innerHTML = `
-                        <option value="USD" selected>USD ($)</option>
-                        <option value="BRL">BRL (R$)</option>
-                        <option value="ARS">ARS ($)</option>
+                        <option value="USD" class="bg-navy-900 text-white font-semibold" selected>USD ($)</option>
+                        <option value="BRL" class="bg-navy-900 text-white font-semibold">BRL (R$)</option>
+                        <option value="ARS" class="bg-navy-900 text-white font-semibold">ARS ($)</option>
                     `;
                     secondarySelect.innerHTML = `
-                        <option value="ARS" selected>ARS ($)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="BRL">BRL (R$)</option>
+                        <option value="ARS" class="bg-navy-900 text-white font-semibold" selected>ARS ($)</option>
+                        <option value="USD" class="bg-navy-900 text-white font-semibold">USD ($)</option>
+                        <option value="BRL" class="bg-navy-900 text-white font-semibold">BRL (R$)</option>
                     `;
                 }
             } else {
+                // Deposit or extract modes operate on same currency
                 primarySelect.innerHTML = `
-                    <option value="ARS" selected>ARS ($)</option>
-                    <option value="USD">USD ($)</option>
-                    <option value="BRL">BRL (R$)</option>
+                    <option value="ARS" class="bg-navy-900 text-white font-semibold" selected>ARS ($)</option>
+                    <option value="USD" class="bg-navy-900 text-white font-semibold">USD ($)</option>
+                    <option value="BRL" class="bg-navy-900 text-white font-semibold">BRL (R$)</option>
                 `;
                 secondarySelect.innerHTML = `
-                    <option value="ARS" selected>ARS ($)</option>
+                    <option value="ARS" class="bg-navy-900 text-white font-semibold" selected>ARS ($)</option>
                 `;
             }
         }
@@ -1031,14 +991,14 @@
                     textMessage = `Hola Carben Financiera! Me gustaría reservar una operación de CAMBIO DE DIVISAS:\n\n` +
                                   `• Yo entrego: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
                                   `• Cotización aplicada: ${appliedRate} (${rateType})\n` +
-                                  `• Comisión administrativa: ${commissionAmount}\n` +
+                                  `• Comisión del ${commissions.exchangeRate}%: ${commissionAmount}\n` +
                                   `• Quiero recibir neto: ${finalCalculatedText}\n\n` +
                                   `¿Tienen stock en la sucursal de Virasoro para coordinar hoy?`;
                 } else {
                     textMessage = `Hola Carben Financiera! Me gustaría reservar una operación de CAMBIO DE DIVISAS (Monto Neto Fijo):\n\n` +
                                   `• Yo quiero recibir neto: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
                                   `• Cotización aplicada: ${appliedRate} (${rateType})\n` +
-                                  `• Comisión administrativa adicionada: ${commissionAmount}\n` +
+                                  `• Comisión del ${commissions.exchangeRate}% adicionada: ${commissionAmount}\n` +
                                   `• Debo entregar un total de: ${finalCalculatedText}\n\n` +
                                   `¿Me confirman disponibilidad y horarios en sucursal?`;
                 }
@@ -1046,13 +1006,13 @@
                 if (directionMode === 'pay') {
                     textMessage = `Hola Carben Financiera! Deseo solicitar un depósito de EFECTIVO por TRANSFERENCIA:\n\n` +
                                   `• Yo entrego físico: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
-                                  `• Comisión del ${commissions.cashToTransfer}%: ${commissionAmount}\n` +
+                                  `• Comisión de depósito (${commissions.cashToTransfer}%): ${commissionAmount}\n` +
                                   `• Quiero recibir en cuenta: ${finalCalculatedText}\n\n` +
                                   `¿Me indican los pasos para coordinar la entrega?`;
                 } else {
                     textMessage = `Hola Carben Financiera! Deseo solicitar un depósito de EFECTIVO por TRANSFERENCIA (Neto Fijo):\n\n` +
                                   `• Yo necesito recibir transferido neto: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
-                                  `• Comisión del ${commissions.cashToTransfer}%: ${commissionAmount}\n` +
+                                  `• Comisión de depósito (${commissions.cashToTransfer}%): ${commissionAmount}\n` +
                                   `• Debo entregar físico: ${finalCalculatedText}\n\n` +
                                   `¿Tienen disponibilidad horaria en la oficina de Virasoro?`;
                 }
@@ -1060,13 +1020,13 @@
                 if (directionMode === 'pay') {
                     textMessage = `Hola Carben Financiera! Deseo solicitar un retiro de TRANSFERENCIA por EFECTIVO:\n\n` +
                                   `• Yo transfiero: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
-                                  `• Comisión de extracción (${commissions.transferToCash}%): ${commissionAmount}\n` +
+                                  `• Comisión de retiro (${commissions.transferToCash}%): ${commissionAmount}\n` +
                                   `• Quiero retirar físico neto: ${finalCalculatedText}\n\n` +
                                   `¿Tienen billetes disponibles hoy para retirar en la oficina?`;
                 } else {
                     textMessage = `Hola Carben Financiera! Deseo solicitar un retiro de TRANSFERENCIA por EFECTIVO (Neto Fijo):\n\n` +
                                   `• Yo necesito retirar físico neto: ${amount.toLocaleString('es-AR')} ${currencyPrimary}\n` +
-                                  `• Comisión de extracción (${commissions.transferToCash}%): ${commissionAmount}\n` +
+                                  `• Comisión de retiro (${commissions.transferToCash}%): ${commissionAmount}\n` +
                                   `• Debo transferir un total de: ${finalCalculatedText}\n\n` +
                                   `¿Tienen disponibilidad en Virasoro para pactar la entrega?`;
                 }
